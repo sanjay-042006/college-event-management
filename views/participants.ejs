@@ -1,0 +1,14 @@
+<h2>Participants List</h2>
+
+<% if (participants.length === 0) { %>
+    <p>No participants yet.</p>
+<% } else { %>
+    <ul>
+        <% participants.forEach(p => { %>
+            <li><%= p.name %> - <%= p.email %></li>
+        <% }) %>
+    </ul>
+<% } %>
+
+<br>
+<a href="javascript:history.back()">Go Back</a>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Official Announcements</h2>
+
+<% announcements.forEach(a => { %>
+    <div style="border:1px solid black; padding:30px; margin:10px;">
+        <h3><%= a.title %></h3>
+        <p><%= a.description %></p>
+        <p><strong>Date:</strong> <%= a.date.toDateString() %></p>
+        <p><strong>Venue:</strong> <%= a.venue %></p>
+        <p><strong>Posted By:</strong> <%= a.name %></p>
+
+        <p><strong>Participants:</strong> 
+    <%= a.participant_count %>
+    <% if (a.participant_limit > 0) { %>
+        / <%= a.participant_limit %>
+    <% } %>
+</p>
+
+<% if (a.type === 'event') { %>
+    <form action="/participants/<%= a.id %>" method="POST">
+            <button type="submit">view participants</button>
+        </form>
+
+    <% if (a.participant_limit > 0 && a.participant_count >= a.participant_limit) { %>
+        <button disabled>Registration Full</button>
+
+    <% } else if (a.already_registered) { %>
+        <button disabled>Already Registered</button>
+
+    <% } else { %>
+        <form action="/participate/<%= a.id %>" method="POST">
+            <button type="submit">Participate</button>
+        </form>
+    <% } %>
+        
+<% } %>
+
+    </div>
+<% }) %>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Create Announcement</h2>
+
+<form action="/create-announcement" method="POST">
+    
+    <label>Title:</label>
+    <input type="text" name="title" required><br><br>
+
+    <label>Description:</label>
+    <textarea name="description" required></textarea><br><br>
+
+    <label>Date:</label>
+    <input type="date" name="date" required><br><br>
+
+    <label>Venue:</label>
+    <input type="text" name="venue" ><br><br>
+
+    <label>Type:</label>
+    <select name="type">
+        <option value="general">General</option>
+        <option value="event">Event</option>
+    </select><br><br>
+
+    <label>Participant Limit (0 = Unlimited):</label>
+<input type="number" name="participant_limit" min="0" value="0"><br><br>
+
+
+    <button type="submit">Create</button>
+</form>
+
+</body>
+</html>
